@@ -1,0 +1,40 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <span>© {year} Alexandre David</span>
+  <span class="links">
+    <a href="https://github.com/alexrmdavid" rel="me noopener">github</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/alexrmdavid" rel="me noopener">linkedin</a>
+    <span aria-hidden="true">·</span>
+    <a href="mailto:alexrmdavid@gmail.com">email</a>
+  </span>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .links {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .links a {
+    color: var(--color-text-faint);
+  }
+  .links a:hover {
+    color: var(--color-accent);
+  }
+</style>
