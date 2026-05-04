@@ -1,0 +1,218 @@
+---
+import "~/styles/prose.css";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+import ProjectMeta from "~/components/ProjectMeta.astro";
+import ProjectHero from "~/components/ProjectHero.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  prev: CollectionEntry<"projects"> | null;
+  next: CollectionEntry<"projects"> | null;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { project, prev, next, headings } = Astro.props;
+const { data, slug } = project;
+
+const ogTitle = `${data.title} — Alexandre David`;
+const tocItems = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout title={ogTitle} description={data.summary}>
+  <Nav slot="nav" />
+
+  <article class="project">
+    <p class="crumb">
+      <a href="/projects/">~/projects</a> / {slug}
+    </p>
+
+    <h1 class="title">{data.title}</h1>
+
+    <ProjectMeta date={data.date} tags={data.tags} repo={data.repo} notebook={data.notebook} />
+
+    {
+      data.heroLayout === "wide" && data.result && (
+        <p class="callout">
+          {data.summary} <strong>{data.result}</strong>
+        </p>
+      )
+    }
+
+    <ProjectHero
+      image={data.heroImage}
+      alt={data.heroAlt}
+      layout={data.heroLayout}
+      summary={data.summary}
+      result={data.result}
+    />
+
+    <div class="body-grid">
+      <div class="prose">
+        <slot />
+      </div>
+
+      <aside class="sidebar">
+        {
+          tocItems.length > 0 && (
+            <div class="card">
+              <p class="card-label">On this page</p>
+              <ul>
+                {tocItems.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          data.tools.length > 0 && (
+            <div class="card">
+              <p class="card-label">Tools</p>
+              <ul class="bare">
+                {data.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    <nav class="prev-next" aria-label="Project navigation">
+      {
+        prev ? (
+          <a href={`/projects/${prev.slug}/`} class="prev">
+            ← {prev.data.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={`/projects/${next.slug}/`} class="next">
+            {next.data.title} →
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </article>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .project {
+    margin-top: var(--space-5);
+  }
+  .crumb {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin: 0 0 var(--space-3);
+  }
+  .crumb a {
+    color: var(--color-accent-soft);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 400;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .callout {
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-2) var(--space-4);
+    margin: 0 0 var(--space-5);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+  .callout strong {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .body-grid {
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+    .sidebar {
+      position: sticky;
+      top: var(--space-5);
+      align-self: start;
+    }
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .sidebar .card {
+    background: var(--color-bg-elevated);
+    border-left: 2px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 var(--space-2);
+  }
+  .sidebar ul {
+    margin: 0;
+    padding-left: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+  .sidebar ul.bare {
+    list-style: none;
+    padding-left: 0;
+  }
+  .sidebar a {
+    color: var(--color-text-muted);
+  }
+  .sidebar a:hover {
+    color: var(--color-accent);
+  }
+  .prev-next {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    gap: var(--space-4);
+  }
+  .prev-next a {
+    color: var(--color-accent);
+    max-width: 45%;
+  }
+  .prev-next .next {
+    text-align: right;
+    margin-left: auto;
+  }
+</style>
