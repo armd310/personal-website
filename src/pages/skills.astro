@@ -1,0 +1,61 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+import PageHeader from "~/components/PageHeader.astro";
+import TagPill from "~/components/TagPill.astro";
+
+const groups = [
+  { label: "Languages", items: ["Python", "R", "SQL"] },
+  { label: "ML & Stats", items: ["scikit-learn", "PyMC", "PyTorch", "statsmodels"] },
+  { label: "Data tools", items: ["pandas", "polars", "dbt", "Spark"] },
+  { label: "Visualization", items: ["matplotlib", "ggplot2", "Plotly", "Tableau"] },
+];
+---
+
+<BaseLayout title="Skills — Alexandre David" description="Tools and technologies.">
+  <Nav slot="nav" />
+
+  <PageHeader
+    kicker="Tooling"
+    title="Skills"
+    subtitle="Replace these placeholder lists with your real tech stack."
+  />
+
+  <div class="groups">
+    {
+      groups.map((g) => (
+        <section class="group">
+          <h2>{g.label}</h2>
+          <div class="pills">
+            {g.items.map((item) => (
+              <TagPill label={item} variant="tool" />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .group h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

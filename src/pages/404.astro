@@ -1,0 +1,53 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+---
+
+<BaseLayout title="Not found — Alexandre David" description="Page not found.">
+  <Nav slot="nav" />
+
+  <div class="notfound">
+    <p class="kicker">404</p>
+    <h1>Couldn't find that page.</h1>
+    <p>The link may be broken or the page may have moved.</p>
+    <p class="links">
+      <a href="/">← Home</a>
+      <a href="/projects/">Projects →</a>
+    </p>
+  </div>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .notfound {
+    text-align: center;
+    margin: var(--space-8) auto;
+    max-width: 480px;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 2px;
+    color: var(--color-accent-soft);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-2);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+  }
+  p {
+    color: var(--color-text-muted);
+  }
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+import PageHeader from "~/components/PageHeader.astro";
+---
+
+<BaseLayout title="Resume — Alexandre David" description="Resume of Alexandre David.">
+  <Nav slot="nav" />
+
+  <PageHeader kicker="Resume" title="Resume" subtitle="The short version. Full PDF below." />
+
+  <p class="actions">
+    <a class="btn" href="/resume.pdf" download>↓ Download PDF</a>
+  </p>
+
+  <div class="placeholder">
+    <p>
+      <em
+        >Rendered HTML resume content goes here. Add it post-launch — the page exists so the link
+        works and the route is set up.</em
+      >
+    </p>
+  </div>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .actions {
+    margin: 0 0 var(--space-6);
+  }
+  .btn {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .placeholder {
+    max-width: var(--content-max);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>

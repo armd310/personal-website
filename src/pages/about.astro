@@ -1,0 +1,39 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+import PageHeader from "~/components/PageHeader.astro";
+---
+
+<BaseLayout title="About — Alexandre David" description="About Alexandre David.">
+  <Nav slot="nav" />
+
+  <PageHeader kicker="About" title="Hi, I'm Alex." />
+
+  <div class="prose-narrow">
+    <p>
+      I'm a data scientist working on forecasting, causal inference, and decision systems. I enjoy
+      projects where the modeling matters because a person has to act on the answer.
+    </p>
+    <p>
+      <em>Replace this placeholder with your real bio.</em>
+    </p>
+  </div>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .prose-narrow {
+    max-width: var(--content-max);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+  .prose-narrow p {
+    margin: 0 0 var(--space-4);
+  }
+  .prose-narrow em {
+    color: var(--color-text-muted);
+  }
+</style>
