@@ -49,24 +49,24 @@ A personal portfolio website that showcases data-science and ML projects to a pr
 
 **Palette (deep / moody):**
 
-| Token | Value | Use |
-|---|---|---|
-| `--color-bg` | `#14171d` | Page background |
-| `--color-bg-elevated` | `#1b1f27` | Cards, callouts, code blocks |
-| `--color-border` | `#252a35` | Card and divider borders |
-| `--color-text` | `#e8e3d8` | Body text on dark |
-| `--color-text-muted` | `#a39888` | Secondary text |
-| `--color-text-faint` | `#6e655a` | Tertiary text, footer |
-| `--color-accent` | `#d4a85a` | Amber accent, headlines, links |
-| `--color-accent-soft` | `#8a7a5a` | Mono labels, muted accent |
+| Token                 | Value     | Use                            |
+| --------------------- | --------- | ------------------------------ |
+| `--color-bg`          | `#14171d` | Page background                |
+| `--color-bg-elevated` | `#1b1f27` | Cards, callouts, code blocks   |
+| `--color-border`      | `#252a35` | Card and divider borders       |
+| `--color-text`        | `#e8e3d8` | Body text on dark              |
+| `--color-text-muted`  | `#a39888` | Secondary text                 |
+| `--color-text-faint`  | `#6e655a` | Tertiary text, footer          |
+| `--color-accent`      | `#d4a85a` | Amber accent, headlines, links |
+| `--color-accent-soft` | `#8a7a5a` | Mono labels, muted accent      |
 
 **Typography:**
 
-| Token | Family | Use |
-|---|---|---|
-| `--font-display` | Fraunces (serif) | Hero, page titles, project titles |
-| `--font-body` | Inter | Body text, navigation, UI |
-| `--font-mono` | JetBrains Mono | Labels, breadcrumbs, code blocks, tags |
+| Token            | Family           | Use                                    |
+| ---------------- | ---------------- | -------------------------------------- |
+| `--font-display` | Fraunces (serif) | Hero, page titles, project titles      |
+| `--font-body`    | Inter            | Body text, navigation, UI              |
+| `--font-mono`    | JetBrains Mono   | Labels, breadcrumbs, code blocks, tags |
 
 Fonts are self-hosted in `public/fonts/` (no Google Fonts CDN — faster, no third-party privacy footgun).
 

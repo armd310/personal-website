@@ -95,6 +95,7 @@
 ## Task 1: Initialize git repo and gitignore
 
 **Files:**
+
 - Create: `.gitignore`
 
 - [ ] **Step 1: Initialize git in the project root**
@@ -162,6 +163,7 @@ git commit -m "chore: initialize repo with gitignore and existing docs"
 ## Task 2: Bootstrap Astro project
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `astro.config.mjs`, `src/env.d.ts`
 
 - [ ] **Step 1: Confirm Node and pnpm are available**
@@ -279,6 +281,7 @@ git commit -m "chore: bootstrap astro project"
 ## Task 3: Install integrations and dev tooling
 
 **Files:**
+
 - Modify: `astro.config.mjs`, `package.json` (auto-modified by pnpm)
 
 - [ ] **Step 1: Install Astro integrations**
@@ -335,6 +338,7 @@ git commit -m "chore: add mdx and sitemap integrations plus dev tooling"
 ## Task 4: Configure Prettier, ESLint, Lefthook
 
 **Files:**
+
 - Create: `.prettierrc`, `.prettierignore`, `eslint.config.mjs`, `lefthook.yml`
 
 - [ ] **Step 1: Create `.prettierrc`**
@@ -430,6 +434,7 @@ git commit -m "chore: configure prettier, eslint, lefthook pre-commit"
 ## Task 5: Add design tokens and font CSS
 
 **Files:**
+
 - Create: `src/styles/tokens.css`, `src/styles/fonts.css`
 - Create: `public/fonts/` (placeholder, fonts added next task)
 
@@ -460,13 +465,13 @@ Write file `src/styles/tokens.css`:
 
   /* === Spacing scale (4px base) === */
   --space-1: 0.25rem; /*  4px */
-  --space-2: 0.5rem;  /*  8px */
+  --space-2: 0.5rem; /*  8px */
   --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem;    /* 16px */
-  --space-5: 1.5rem;  /* 24px */
-  --space-6: 2rem;    /* 32px */
-  --space-7: 3rem;    /* 48px */
-  --space-8: 4rem;    /* 64px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
 
   /* === Layout === */
   --content-max: 70ch;
@@ -479,13 +484,13 @@ Write file `src/styles/tokens.css`:
   --radius-lg: 12px;
 
   /* === Type scale === */
-  --text-xs: 0.75rem;   /* 12px */
-  --text-sm: 0.875rem;  /* 14px */
-  --text-base: 1rem;    /* 16px */
-  --text-lg: 1.125rem;  /* 18px */
-  --text-xl: 1.5rem;    /* 24px */
-  --text-2xl: 2rem;     /* 32px */
-  --text-3xl: 2.75rem;  /* 44px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.5rem; /* 24px */
+  --text-2xl: 2rem; /* 32px */
+  --text-3xl: 2.75rem; /* 44px */
 }
 
 * {
@@ -587,6 +592,7 @@ git commit -m "feat: add design tokens and font face declarations"
 ## Task 6: Download self-hosted font files
 
 **Files:**
+
 - Create: `public/fonts/Fraunces-Variable.woff2`, `public/fonts/Fraunces-Italic-Variable.woff2`, `public/fonts/Inter-Variable.woff2`, `public/fonts/JetBrainsMono-Variable.woff2`
 
 - [ ] **Step 1: Download Fraunces (variable, both styles)**
@@ -650,6 +656,7 @@ git commit -m "feat: self-host Fraunces, Inter, JetBrains Mono variable fonts"
 ## Task 7: Create BaseLayout
 
 **Files:**
+
 - Create: `src/layouts/BaseLayout.astro`
 
 - [ ] **Step 1: Create the directory**
@@ -673,7 +680,11 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description = "Portfolio of Alex David, data scientist.", ogImage = "/og-image.png" } = Astro.props;
+const {
+  title,
+  description = "Portfolio of Alex David, data scientist.",
+  ogImage = "/og-image.png",
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
 ---
@@ -745,7 +756,9 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 
 <BaseLayout title="Hello">
   <h1 style="font-family: var(--font-display); color: var(--color-accent);">Hello, world.</h1>
-  <p>If you can read this in dark mode with a serif heading and amber color, the base layout works.</p>
+  <p>
+    If you can read this in dark mode with a serif heading and amber color, the base layout works.
+  </p>
 </BaseLayout>
 ```
 
@@ -771,6 +784,7 @@ git commit -m "feat: add BaseLayout with SEO meta tags and design tokens"
 ## Task 8: Define projects content collection schema
 
 **Files:**
+
 - Create: `src/content/config.ts`
 
 - [ ] **Step 1: Create the content directory**
@@ -811,6 +825,7 @@ export const collections = {
 ```
 
 Notes:
+
 - `slug` is intentionally absent — Astro derives the slug from the file name automatically. The spec lists `slug` in frontmatter but Astro provides it free; we'll override only if a project file ever needs a custom slug.
 - `image()` validates that the path resolves to a real image and gives Astro auto-optimization for free.
 
@@ -834,6 +849,7 @@ git commit -m "feat: define projects content collection schema"
 ## Task 9: Add lib/projects helpers with Vitest tests
 
 **Files:**
+
 - Create: `src/lib/projects.ts`, `src/lib/projects.test.ts`, `vitest.config.ts`
 
 - [ ] **Step 1: Create vitest config**
@@ -875,11 +891,7 @@ const proj = (slug: string, dateStr: string): ProjectLike => ({
 
 describe("sortByDateDesc", () => {
   it("returns projects newest-first", () => {
-    const input = [
-      proj("a", "2026-01-15"),
-      proj("b", "2026-03-01"),
-      proj("c", "2025-12-01"),
-    ];
+    const input = [proj("a", "2026-01-15"), proj("b", "2026-03-01"), proj("c", "2025-12-01")];
     const out = sortByDateDesc(input);
     expect(out.map((p) => p.slug)).toEqual(["b", "a", "c"]);
   });
@@ -947,9 +959,7 @@ export type ProjectLike = {
  * Returns a copy of the input sorted by date descending (newest first).
  */
 export function sortByDateDesc<T extends ProjectLike>(projects: T[]): T[] {
-  return [...projects].sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
+  return [...projects].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 /**
@@ -990,6 +1000,7 @@ git commit -m "feat: add project sort and prev/next helpers with tests"
 ## Task 10: Build TagPill component
 
 **Files:**
+
 - Create: `src/components/TagPill.astro`
 
 - [ ] **Step 1: Create the components directory**
@@ -1048,7 +1059,9 @@ import TagPill from "~/components/TagPill.astro";
 
 <BaseLayout title="Hello">
   <h1 style="font-family: var(--font-display); color: var(--color-accent);">Hello, world.</h1>
-  <p>If you can read this in dark mode with a serif heading and amber color, the base layout works.</p>
+  <p>
+    If you can read this in dark mode with a serif heading and amber color, the base layout works.
+  </p>
   <p>
     <TagPill label="forecasting" />
     <TagPill label="bayesian" />
@@ -1078,6 +1091,7 @@ git commit -m "feat: add TagPill component with tag and tool variants"
 ## Task 11: Build Nav and Footer components
 
 **Files:**
+
 - Create: `src/components/Nav.astro`, `src/components/Footer.astro`
 
 - [ ] **Step 1: Write `src/components/Nav.astro`**
@@ -1224,7 +1238,9 @@ import TagPill from "~/components/TagPill.astro";
 <BaseLayout title="Hello">
   <Nav slot="nav" />
   <h1 style="font-family: var(--font-display); color: var(--color-accent);">Hello, world.</h1>
-  <p>If you can read this in dark mode with a serif heading and amber color, the base layout works.</p>
+  <p>
+    If you can read this in dark mode with a serif heading and amber color, the base layout works.
+  </p>
   <p>
     <TagPill label="forecasting" />
     <TagPill label="bayesian" />
@@ -1255,6 +1271,7 @@ git commit -m "feat: add Nav and Footer components"
 ## Task 12: Build PageHeader component
 
 **Files:**
+
 - Create: `src/components/PageHeader.astro`
 
 - [ ] **Step 1: Write `src/components/PageHeader.astro`**
@@ -1328,6 +1345,7 @@ git commit -m "feat: add PageHeader component"
 ## Task 13: Build ProjectMeta component
 
 **Files:**
+
 - Create: `src/components/ProjectMeta.astro`
 
 - [ ] **Step 1: Write `src/components/ProjectMeta.astro`**
@@ -1355,17 +1373,25 @@ const dateStr = date.toLocaleDateString("en-US", {
   <span class="left">
     <span>{dateStr}</span>
     {tags.length > 0 && <span aria-hidden="true">·</span>}
-    {tags.map((tag, i) => (
-      <>
-        <span>{tag}</span>
-        {i < tags.length - 1 && <span aria-hidden="true">·</span>}
-      </>
-    ))}
+    {
+      tags.map((tag, i) => (
+        <>
+          <span>{tag}</span>
+          {i < tags.length - 1 && <span aria-hidden="true">·</span>}
+        </>
+      ))
+    }
   </span>
   <span class="right">
     <span aria-hidden="true">→</span>
     <a href={repo} rel="noopener">repo</a>
-    {notebook && <a href={notebook} rel="noopener">notebook</a>}
+    {
+      notebook && (
+        <a href={notebook} rel="noopener">
+          notebook
+        </a>
+      )
+    }
   </span>
 </div>
 
@@ -1414,6 +1440,7 @@ git commit -m "feat: add ProjectMeta component"
 ## Task 14: Build ProjectCard component
 
 **Files:**
+
 - Create: `src/components/ProjectCard.astro`
 
 - [ ] **Step 1: Write `src/components/ProjectCard.astro`**
@@ -1452,12 +1479,18 @@ const showSummaryAsHeadline = !data.result;
   <p class:list={["headline", { "as-summary": showSummaryAsHeadline }]}>{headline}</p>
   <h3 class="title">{data.title}</h3>
   {!showSummaryAsHeadline && <p class="summary">{data.summary}</p>}
-  {(data.tags.length > 0 || data.tools.length > 0) && (
-    <div class="tags">
-      {data.tags.slice(0, 2).map((t) => <TagPill label={t} variant="tag" />)}
-      {data.tools.slice(0, 2).map((t) => <TagPill label={t} variant="tool" />)}
-    </div>
-  )}
+  {
+    (data.tags.length > 0 || data.tools.length > 0) && (
+      <div class="tags">
+        {data.tags.slice(0, 2).map((t) => (
+          <TagPill label={t} variant="tag" />
+        ))}
+        {data.tools.slice(0, 2).map((t) => (
+          <TagPill label={t} variant="tool" />
+        ))}
+      </div>
+    )
+  }
 </a>
 
 <style>
@@ -1469,7 +1502,9 @@ const showSummaryAsHeadline = !data.result;
     padding: var(--space-3);
     color: inherit;
     text-decoration: none;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
   }
   .project-card:hover {
     transform: translateY(-2px);
@@ -1542,6 +1577,7 @@ git commit -m "feat: add ProjectCard component with result/summary fallback"
 ## Task 15: Build ProjectHero component
 
 **Files:**
+
 - Create: `src/components/ProjectHero.astro`
 
 - [ ] **Step 1: Write `src/components/ProjectHero.astro`**
@@ -1690,6 +1726,7 @@ git commit -m "feat: add ProjectHero with wide and split layouts"
 ## Task 16: Build CodeBlock component and prose styles
 
 **Files:**
+
 - Create: `src/components/CodeBlock.astro`, `src/styles/prose.css`
 
 - [ ] **Step 1: Write `src/components/CodeBlock.astro`**
@@ -1753,7 +1790,7 @@ const { caption, lang } = Astro.props;
 
 Write file `src/styles/prose.css`:
 
-```css
+````css
 .prose {
   max-width: var(--content-max);
   font-family: var(--font-body);
@@ -1853,7 +1890,7 @@ Write file `src/styles/prose.css`:
   border-top: 1px solid var(--color-border);
   margin: var(--space-6) 0;
 }
-```
+````
 
 - [ ] **Step 3: Verify the build passes**
 
@@ -1875,6 +1912,7 @@ git commit -m "feat: add CodeBlock component and prose styles for MDX content"
 ## Task 17: Add a sample project MDX file with images
 
 **Files:**
+
 - Create: `src/content/projects/sample-project.mdx`
 - Create: `src/content/projects/sample-project-images/hero.png`, `inline.png`
 
@@ -1918,7 +1956,7 @@ Expected: each line should say "PNG image data, ... " with the right dimensions.
 
 Write file `src/content/projects/sample-project.mdx`:
 
-```mdx
+````mdx
 ---
 title: "Sample project — replace me"
 summary: "This is a placeholder project that exercises every part of the design system. Replace it with a real case study."
@@ -1960,6 +1998,7 @@ with pm.Model() as model:
     obs = pm.Normal("obs", mu=mu, sigma=sigma, observed=data)
     trace = pm.sample(1000)
 ```
+````
 
 ## A figure mid-article
 
@@ -1974,13 +2013,14 @@ This image is square and should center within the content column without blowing
 ## What I'd change
 
 A final section to test deep-document layout. Heading hierarchy, prev/next navigation in the footer, and the sticky sidebar on the right should all be visible on this page.
-```
+
+````
 
 - [ ] **Step 4: Verify the schema accepts the file**
 
 ```bash
 pnpm build
-```
+````
 
 Expected: build succeeds. The console should report "1 entries in projects collection" or similar, and emit pages including `/projects/sample-project/`. (The page itself isn't styled yet — that's the next tasks. The build success is the test.)
 
@@ -2016,6 +2056,7 @@ git commit -m "feat: add sample project mdx and placeholder images"
 ## Task 18: Build Home page
 
 **Files:**
+
 - Modify: `src/pages/index.astro`
 
 - [ ] **Step 1: Replace the temporary index with the real homepage**
@@ -2049,8 +2090,8 @@ const featured = sortByDateDesc(all.filter((p) => p.data.featured)).slice(0, 3);
       <em>decision systems.</em>
     </h1>
     <p class="tag">
-      I build models that help teams make decisions under uncertainty —
-      and explain them clearly to the people who act on them.
+      I build models that help teams make decisions under uncertainty — and explain them clearly to
+      the people who act on them.
     </p>
     <div class="actions">
       <a class="btn primary" href="/projects/">See projects →</a>
@@ -2063,13 +2104,19 @@ const featured = sortByDateDesc(all.filter((p) => p.data.featured)).slice(0, 3);
       <span>// Featured projects</span>
       <a href="/projects/">All projects →</a>
     </div>
-    {featured.length === 0 ? (
-      <p class="empty">No featured projects yet — set <code>featured: true</code> on a project to see it here.</p>
-    ) : (
-      <div class="grid">
-        {featured.map((p) => <ProjectCard project={p} />)}
-      </div>
-    )}
+    {
+      featured.length === 0 ? (
+        <p class="empty">
+          No featured projects yet — set <code>featured: true</code> on a project to see it here.
+        </p>
+      ) : (
+        <div class="grid">
+          {featured.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      )
+    }
   </section>
 
   <Footer slot="footer" />
@@ -2122,7 +2169,9 @@ const featured = sortByDateDesc(all.filter((p) => p.data.featured)).slice(0, 3);
     text-decoration: none;
     border: 1px solid transparent;
   }
-  .btn:hover { text-decoration: none; }
+  .btn:hover {
+    text-decoration: none;
+  }
   .btn.primary {
     background: var(--color-accent);
     color: var(--color-bg);
@@ -2156,10 +2205,14 @@ const featured = sortByDateDesc(all.filter((p) => p.data.featured)).slice(0, 3);
     gap: var(--space-3);
   }
   @media (min-width: 600px) {
-    .grid { grid-template-columns: 1fr 1fr; }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   @media (min-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr 1fr; }
+    .grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
   }
   .empty {
     color: var(--color-text-muted);
@@ -2196,6 +2249,7 @@ git commit -m "feat: build homepage with hero and featured projects"
 ## Task 19: Build Projects index page
 
 **Files:**
+
 - Create: `src/pages/projects/index.astro`
 
 - [ ] **Step 1: Create the directory**
@@ -2222,10 +2276,7 @@ const all = await getCollection("projects");
 const projects = sortByDateDesc(all);
 ---
 
-<BaseLayout
-  title="Projects — Alex David"
-  description="Selected data-science and ML projects."
->
+<BaseLayout title="Projects — Alex David" description="Selected data-science and ML projects.">
   <Nav slot="nav" />
 
   <PageHeader
@@ -2234,13 +2285,17 @@ const projects = sortByDateDesc(all);
     subtitle="A selection of work, sorted newest first. Each links to a full case study with code and results."
   />
 
-  {projects.length === 0 ? (
-    <p class="empty">No projects yet.</p>
-  ) : (
-    <div class="grid">
-      {projects.map((p) => <ProjectCard project={p} />)}
-    </div>
-  )}
+  {
+    projects.length === 0 ? (
+      <p class="empty">No projects yet.</p>
+    ) : (
+      <div class="grid">
+        {projects.map((p) => (
+          <ProjectCard project={p} />
+        ))}
+      </div>
+    )
+  }
 
   <Footer slot="footer" />
 </BaseLayout>
@@ -2252,10 +2307,14 @@ const projects = sortByDateDesc(all);
     gap: var(--space-3);
   }
   @media (min-width: 600px) {
-    .grid { grid-template-columns: 1fr 1fr; }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   @media (min-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr 1fr; }
+    .grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
   }
   .empty {
     color: var(--color-text-muted);
@@ -2284,6 +2343,7 @@ git commit -m "feat: build projects index page"
 ## Task 20: Build ProjectLayout and project detail page
 
 **Files:**
+
 - Create: `src/layouts/ProjectLayout.astro`, `src/pages/projects/[...slug].astro`
 
 - [ ] **Step 1: Write `src/layouts/ProjectLayout.astro`**
@@ -2314,10 +2374,7 @@ const ogTitle = `${data.title} — Alex David`;
 const tocItems = headings.filter((h) => h.depth === 2);
 ---
 
-<BaseLayout
-  title={ogTitle}
-  description={data.summary}
->
+<BaseLayout title={ogTitle} description={data.summary}>
   <Nav slot="nav" />
 
   <article class="project">
@@ -2327,18 +2384,15 @@ const tocItems = headings.filter((h) => h.depth === 2);
 
     <h1 class="title">{data.title}</h1>
 
-    <ProjectMeta
-      date={data.date}
-      tags={data.tags}
-      repo={data.repo}
-      notebook={data.notebook}
-    />
+    <ProjectMeta date={data.date} tags={data.tags} repo={data.repo} notebook={data.notebook} />
 
-    {data.heroLayout === "wide" && data.result && (
-      <p class="callout">
-        {data.summary} <strong>{data.result}</strong>
-      </p>
-    )}
+    {
+      data.heroLayout === "wide" && data.result && (
+        <p class="callout">
+          {data.summary} <strong>{data.result}</strong>
+        </p>
+      )
+    }
 
     <ProjectHero
       image={data.heroImage}
@@ -2354,34 +2408,54 @@ const tocItems = headings.filter((h) => h.depth === 2);
       </div>
 
       <aside class="sidebar">
-        {tocItems.length > 0 && (
-          <div class="card">
-            <p class="card-label">On this page</p>
-            <ul>
-              {tocItems.map((h) => (
-                <li><a href={`#${h.slug}`}>{h.text}</a></li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {data.tools.length > 0 && (
-          <div class="card">
-            <p class="card-label">Tools</p>
-            <ul class="bare">
-              {data.tools.map((t) => <li>{t}</li>)}
-            </ul>
-          </div>
-        )}
+        {
+          tocItems.length > 0 && (
+            <div class="card">
+              <p class="card-label">On this page</p>
+              <ul>
+                {tocItems.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          data.tools.length > 0 && (
+            <div class="card">
+              <p class="card-label">Tools</p>
+              <ul class="bare">
+                {data.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
       </aside>
     </div>
 
     <nav class="prev-next" aria-label="Project navigation">
-      {prev ? (
-        <a href={`/projects/${prev.slug}/`} class="prev">← {prev.data.title}</a>
-      ) : <span />}
-      {next ? (
-        <a href={`/projects/${next.slug}/`} class="next">{next.data.title} →</a>
-      ) : <span />}
+      {
+        prev ? (
+          <a href={`/projects/${prev.slug}/`} class="prev">
+            ← {prev.data.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={`/projects/${next.slug}/`} class="next">
+            {next.data.title} →
+          </a>
+        ) : (
+          <span />
+        )
+      }
     </nav>
   </article>
 
@@ -2535,6 +2609,7 @@ pnpm dev
 ```
 
 Open `http://localhost:4321/projects/sample-project/`. Expected:
+
 - Breadcrumb at the top
 - Serif title
 - Meta row with date · tags · repo/notebook links
@@ -2561,6 +2636,7 @@ git commit -m "feat: build ProjectLayout and dynamic project detail route"
 ## Task 21: Build About, Skills, Resume, Contact, 404 pages
 
 **Files:**
+
 - Create: `src/pages/about.astro`, `src/pages/skills.astro`, `src/pages/resume.astro`, `src/pages/contact.astro`, `src/pages/404.astro`
 
 - [ ] **Step 1: Write `src/pages/about.astro`**
@@ -2582,9 +2658,8 @@ import PageHeader from "~/components/PageHeader.astro";
 
   <div class="prose-narrow">
     <p>
-      I'm a data scientist working on forecasting, causal inference, and
-      decision systems. I enjoy projects where the modeling matters because
-      a person has to act on the answer.
+      I'm a data scientist working on forecasting, causal inference, and decision systems. I enjoy
+      projects where the modeling matters because a person has to act on the answer.
     </p>
     <p>
       <em>Replace this placeholder with your real bio.</em>
@@ -2601,8 +2676,12 @@ import PageHeader from "~/components/PageHeader.astro";
     line-height: 1.7;
     color: var(--color-text);
   }
-  .prose-narrow p { margin: 0 0 var(--space-4); }
-  .prose-narrow em { color: var(--color-text-muted); }
+  .prose-narrow p {
+    margin: 0 0 var(--space-4);
+  }
+  .prose-narrow em {
+    color: var(--color-text-muted);
+  }
 </style>
 ```
 
@@ -2629,17 +2708,25 @@ const groups = [
 <BaseLayout title="Skills — Alex David" description="Tools and technologies.">
   <Nav slot="nav" />
 
-  <PageHeader kicker="Tooling" title="Skills" subtitle="Replace these placeholder lists with your real tech stack." />
+  <PageHeader
+    kicker="Tooling"
+    title="Skills"
+    subtitle="Replace these placeholder lists with your real tech stack."
+  />
 
   <div class="groups">
-    {groups.map((g) => (
-      <section class="group">
-        <h2>{g.label}</h2>
-        <div class="pills">
-          {g.items.map((item) => <TagPill label={item} variant="tool" />)}
-        </div>
-      </section>
-    ))}
+    {
+      groups.map((g) => (
+        <section class="group">
+          <h2>{g.label}</h2>
+          <div class="pills">
+            {g.items.map((item) => (
+              <TagPill label={item} variant="tool" />
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </div>
 
   <Footer slot="footer" />
@@ -2689,8 +2776,10 @@ import PageHeader from "~/components/PageHeader.astro";
 
   <div class="placeholder">
     <p>
-      <em>Rendered HTML resume content goes here. Add it post-launch — the
-      page exists so the link works and the route is set up.</em>
+      <em
+        >Rendered HTML resume content goes here. Add it post-launch — the page exists so the link
+        works and the route is set up.</em
+      >
     </p>
   </div>
 
@@ -2698,7 +2787,9 @@ import PageHeader from "~/components/PageHeader.astro";
 </BaseLayout>
 
 <style>
-  .actions { margin: 0 0 var(--space-6); }
+  .actions {
+    margin: 0 0 var(--space-6);
+  }
   .btn {
     display: inline-block;
     padding: var(--space-2) var(--space-4);
@@ -2735,9 +2826,22 @@ import PageHeader from "~/components/PageHeader.astro";
   <PageHeader kicker="Get in touch" title="Contact" subtitle="The fastest way is email." />
 
   <ul class="links">
-    <li><span class="label">Email</span><a href="mailto:alexrmdavid@gmail.com">alexrmdavid@gmail.com</a></li>
-    <li><span class="label">GitHub</span><a href="https://github.com/alexrmdavid" rel="me noopener">github.com/alexrmdavid</a></li>
-    <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/alexrmdavid" rel="me noopener">linkedin.com/in/alexrmdavid</a></li>
+    <li>
+      <span class="label">Email</span><a href="mailto:alexrmdavid@gmail.com"
+        >alexrmdavid@gmail.com</a
+      >
+    </li>
+    <li>
+      <span class="label">GitHub</span><a href="https://github.com/alexrmdavid" rel="me noopener"
+        >github.com/alexrmdavid</a
+      >
+    </li>
+    <li>
+      <span class="label">LinkedIn</span><a
+        href="https://www.linkedin.com/in/alexrmdavid"
+        rel="me noopener">linkedin.com/in/alexrmdavid</a
+      >
+    </li>
   </ul>
 
   <Footer slot="footer" />
@@ -2821,7 +2925,9 @@ import Footer from "~/components/Footer.astro";
     margin: 0 0 var(--space-3);
     color: var(--color-text);
   }
-  p { color: var(--color-text-muted); }
+  p {
+    color: var(--color-text-muted);
+  }
   .links {
     display: flex;
     justify-content: center;
@@ -2838,6 +2944,7 @@ pnpm dev
 ```
 
 Open in turn:
+
 - `http://localhost:4321/about/` — kicker, serif title, body
 - `http://localhost:4321/skills/` — four groups with tool pills
 - `http://localhost:4321/resume/` — PDF download button + placeholder copy
@@ -2858,6 +2965,7 @@ git commit -m "feat: build about, skills, resume, contact, 404 pages"
 ## Task 22: Add public assets (resume PDF placeholder, OG image, robots.txt, favicon)
 
 **Files:**
+
 - Create: `public/resume.pdf`, `public/og-image.png`, `public/robots.txt`, `public/favicon.svg`
 
 - [ ] **Step 1: Create a placeholder PDF**
@@ -2940,6 +3048,7 @@ git commit -m "feat: add placeholder resume PDF, OG image, robots.txt, favicon"
 ## Task 23: Add GitHub Actions build check
 
 **Files:**
+
 - Create: `.github/workflows/build.yml`
 
 - [ ] **Step 1: Create the workflow directory**
@@ -3014,6 +3123,7 @@ git commit -m "ci: add github actions build check"
 ## Task 24: Write README
 
 **Files:**
+
 - Create: `README.md`
 
 - [ ] **Step 1: Write `README.md`**
@@ -3050,24 +3160,25 @@ pnpm format       # prettier write
 
 ## Frontmatter reference
 
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `title` | string | yes | |
-| `summary` | string | yes | One-line, used on cards and as meta description |
-| `result` | string | no | Headline metric. Omit for projects without one |
-| `date` | date | yes | `YYYY-MM-DD`. Drives sort order |
-| `featured` | boolean | no | Default false. True → eligible for homepage |
-| `heroImage` | image path | yes | Relative to the project file |
-| `heroAlt` | string | yes | Alt text — build fails if missing |
-| `heroLayout` | "wide" or "split" | no | Default "split". Use "wide" for landscape charts |
-| `tags` | string[] | no | Content categories (forecasting, nlp, ...) |
-| `tools` | string[] | no | Tech stack (Python, PyMC, ...) |
-| `repo` | url | yes | GitHub URL |
-| `notebook` | url | no | Optional external link |
+| Field        | Type              | Required | Notes                                            |
+| ------------ | ----------------- | -------- | ------------------------------------------------ |
+| `title`      | string            | yes      |                                                  |
+| `summary`    | string            | yes      | One-line, used on cards and as meta description  |
+| `result`     | string            | no       | Headline metric. Omit for projects without one   |
+| `date`       | date              | yes      | `YYYY-MM-DD`. Drives sort order                  |
+| `featured`   | boolean           | no       | Default false. True → eligible for homepage      |
+| `heroImage`  | image path        | yes      | Relative to the project file                     |
+| `heroAlt`    | string            | yes      | Alt text — build fails if missing                |
+| `heroLayout` | "wide" or "split" | no       | Default "split". Use "wide" for landscape charts |
+| `tags`       | string[]          | no       | Content categories (forecasting, nlp, ...)       |
+| `tools`      | string[]          | no       | Tech stack (Python, PyMC, ...)                   |
+| `repo`       | url               | yes      | GitHub URL                                       |
+| `notebook`   | url               | no       | Optional external link                           |
 
 ## Deployment
 
 Connected to Cloudflare Pages. On push to `main`:
+
 - GitHub Actions runs format/lint/test/build (this is the gate)
 - Cloudflare Pages runs `pnpm build` and deploys `dist/`
 
@@ -3153,6 +3264,7 @@ git tag -a v0.1.0-mvp -m "MVP: portfolio scaffolding complete"
 The codebase is ready to deploy. Tell the user:
 
 > "MVP complete. To deploy:
+>
 > 1. Push the repo to a new public GitHub repository (e.g., `personal-website`).
 > 2. In Cloudflare Pages, click 'Create a project', connect GitHub, select the repo.
 > 3. Build settings: framework preset = Astro, build command = `pnpm build`, build output = `dist`, root directory blank.
@@ -3167,26 +3279,26 @@ The codebase is ready to deploy. Tell the user:
 
 The plan covers each spec section as follows:
 
-| Spec section | Implemented in |
-|---|---|
-| §1 Goal | Whole plan |
-| §2 Audience and tone | Tasks 14, 18 (card design, homepage hero) |
-| §3 Scope (MVP) | Tasks 17–22 cover all in-scope items |
-| §3 Scope (Out) | Not built (no blog/private routes — folder convention only when added) |
-| §4 Tech stack | Tasks 1–4 |
-| §5 Visual design tokens | Task 5 |
-| §5 Self-hosted fonts | Tasks 5–6 |
-| §5 Accessibility (alt text required) | Task 8 (`heroAlt: z.string()`) |
-| §6 Site map | Tasks 18–21 |
-| §7 Content model | Task 8 |
-| §8 Page anatomy — Home | Task 18 |
-| §8 Page anatomy — Projects index | Task 19 |
-| §8 Page anatomy — Project detail | Task 20 |
-| §8 Page anatomy — About/Skills/Resume/Contact | Task 21 |
-| §8 Page anatomy — 404 | Task 21 |
-| §9 Component & file architecture | Tasks 7, 10–17, 20 |
-| §10 SEO and social | Task 7 (meta), Task 22 (robots, sitemap auto-generated by integration in Task 3) |
-| §11 Performance budget | Implicit via Astro defaults + image optimization (Tasks 14, 15) |
-| §12 MVP ship list | All 25 tasks |
-| §13 Out-of-MVP roadmap | Deliberately not built |
-| §14 OG image risk | Acknowledged in Task 22, replaceable later |
+| Spec section                                  | Implemented in                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------- |
+| §1 Goal                                       | Whole plan                                                                       |
+| §2 Audience and tone                          | Tasks 14, 18 (card design, homepage hero)                                        |
+| §3 Scope (MVP)                                | Tasks 17–22 cover all in-scope items                                             |
+| §3 Scope (Out)                                | Not built (no blog/private routes — folder convention only when added)           |
+| §4 Tech stack                                 | Tasks 1–4                                                                        |
+| §5 Visual design tokens                       | Task 5                                                                           |
+| §5 Self-hosted fonts                          | Tasks 5–6                                                                        |
+| §5 Accessibility (alt text required)          | Task 8 (`heroAlt: z.string()`)                                                   |
+| §6 Site map                                   | Tasks 18–21                                                                      |
+| §7 Content model                              | Task 8                                                                           |
+| §8 Page anatomy — Home                        | Task 18                                                                          |
+| §8 Page anatomy — Projects index              | Task 19                                                                          |
+| §8 Page anatomy — Project detail              | Task 20                                                                          |
+| §8 Page anatomy — About/Skills/Resume/Contact | Task 21                                                                          |
+| §8 Page anatomy — 404                         | Task 21                                                                          |
+| §9 Component & file architecture              | Tasks 7, 10–17, 20                                                               |
+| §10 SEO and social                            | Task 7 (meta), Task 22 (robots, sitemap auto-generated by integration in Task 3) |
+| §11 Performance budget                        | Implicit via Astro defaults + image optimization (Tasks 14, 15)                  |
+| §12 MVP ship list                             | All 25 tasks                                                                     |
+| §13 Out-of-MVP roadmap                        | Deliberately not built                                                           |
+| §14 OG image risk                             | Acknowledged in Task 22, replaceable later                                       |

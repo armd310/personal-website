@@ -1,0 +1,9 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.{js,mjs,ts,astro,json,md,mdx,css}"
+      run: PATH="$HOME/.npm-global/bin:$PATH" pnpm prettier --check {staged_files}
+    lint:
+      glob: "*.{js,mjs,ts,astro}"
+      run: PATH="$HOME/.npm-global/bin:$PATH" pnpm eslint {staged_files}
