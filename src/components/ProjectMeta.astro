@@ -1,0 +1,65 @@
+---
+interface Props {
+  date: Date;
+  tags: string[];
+  repo: string;
+  notebook?: string;
+}
+
+const { date, tags, repo, notebook } = Astro.props;
+
+const dateStr = date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "short",
+});
+---
+
+<div class="meta-row">
+  <span class="left">
+    <span>{dateStr}</span>
+    {tags.length > 0 && <span aria-hidden="true">·</span>}
+    {
+      tags.map((tag, i) => (
+        <>
+          <span>{tag}</span>
+          {i < tags.length - 1 && <span aria-hidden="true">·</span>}
+        </>
+      ))
+    }
+  </span>
+  <span class="right">
+    <span aria-hidden="true">→</span>
+    <a href={repo} rel="noopener">repo</a>
+    {
+      notebook && (
+        <a href={notebook} rel="noopener">
+          notebook
+        </a>
+      )
+    }
+  </span>
+</div>
+
+<style>
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-soft);
+    margin-bottom: var(--space-5);
+  }
+  .left,
+  .right {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .right a {
+    color: var(--color-accent);
+  }
+</style>
