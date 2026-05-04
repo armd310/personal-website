@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  variant?: "tag" | "tool";
+}
+
+const { label, variant = "tag" } = Astro.props;
+---
+
+<span class:list={["pill", variant]}>{label}</span>
+
+<style>
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    border: 1px solid var(--color-border);
+  }
+  .pill.tag {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-muted);
+  }
+  .pill.tool {
+    background: transparent;
+    color: var(--color-accent-soft);
+    border-color: var(--color-accent-soft);
+  }
+</style>
