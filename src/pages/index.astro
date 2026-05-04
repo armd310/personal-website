@@ -1,8 +1,163 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import { sortByDateDesc } from "~/lib/projects";
+
+const all = await getCollection("projects");
+const featured = sortByDateDesc(all.filter((p) => p.data.featured)).slice(0, 3);
 ---
 
-<BaseLayout title="Alexandre David — Portfolio" description="Placeholder home page.">
-  <h1 style="font-family: var(--font-display); font-size: var(--text-3xl);">Alexandre David</h1>
-  <p>Layout sanity check. Replaced by Task 18.</p>
+<BaseLayout
+  title="Alexandre David — Data Scientist"
+  description="Portfolio of Alexandre David, data scientist working on forecasting, causal inference, and decision systems."
+>
+  <Nav slot="nav" />
+
+  <section class="hero">
+    <p class="kicker">Data Scientist</p>
+    <h1>
+      Forecasting,<br />
+      causal inference,<br />
+      <em>decision systems.</em>
+    </h1>
+    <p class="tag">
+      I build models that help teams make decisions under uncertainty — and explain them clearly to
+      the people who act on them.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="/projects/">See projects →</a>
+      <a class="btn secondary" href="/about/">About me</a>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="section-label">
+      <span>// Featured projects</span>
+      <a href="/projects/">All projects →</a>
+    </div>
+    {
+      featured.length === 0 ? (
+        <p class="empty">
+          No featured projects yet — set <code>featured: true</code> on a project to see it here.
+        </p>
+      ) : (
+        <div class="grid">
+          {featured.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <Footer slot="footer" />
 </BaseLayout>
+
+<style>
+  .hero {
+    margin: var(--space-7) 0 var(--space-8);
+  }
+  .hero .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+    margin: 0 0 var(--space-2);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 400;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 em {
+    color: var(--color-accent);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero .tag {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    max-width: 480px;
+    line-height: 1.6;
+    margin: 0 0 var(--space-5);
+  }
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .btn:hover {
+    text-decoration: none;
+  }
+  .btn.primary {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .btn.secondary {
+    color: var(--color-text);
+    border-color: var(--color-border);
+    background: transparent;
+  }
+
+  .section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+    margin-bottom: var(--space-4);
+  }
+  .section-label a {
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--font-body);
+    color: var(--color-accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  .empty {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+  .empty code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-bg-elevated);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    color: var(--color-accent);
+  }
+</style>
